@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Veltask — Plan Together. Work Smarter. Finish on Time.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+<body class="bg-[#F8FAFC] text-[#14213D] antialiased selection:bg-[#2563EB]/15 selection:text-[#2563EB]">
+  <!-- Toast Notification Stack -->
+  <div id="toastContainer" class="fixed bottom-20 md:bottom-6 right-4 z-[100] flex flex-col gap-2.5 max-w-sm w-full pointer-events-none" aria-live="polite"></div>
+
+  <!-- Loading Overlay -->
+  <div id="globalLoader" class="fixed inset-0 z-[90] bg-[#14213D]/30 backdrop-blur-[2px] hidden items-center justify-center">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl px-6 py-4 shadow-xl border border-slate-200/80 dark:border-slate-800 flex items-center gap-3">
+      <div class="w-5 h-5 border-2 border-[#2563EB] border-t-transparent rounded-full animate-spin"></div>
+      <span id="globalLoaderText" class="text-sm font-medium text-[#14213D] dark:text-slate-100">Syncing with Veltask...</span>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- AUTHENTICATION VIEW                                                   -->
+  <!-- ===================================================================== -->
+  <section id="authView" class="min-h-screen grid lg:grid-cols-12">
+    <!-- Left Brand Showcase -->
+    <div class="hidden lg:flex lg:col-span-6 bg-[#14213D] text-white p-12 flex-col justify-between relative overflow-hidden">
+      <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-[#2563EB]/20 blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-28 -left-20 w-80 h-80 rounded-full bg-sky-400/10 blur-3xl pointer-events-none"></div>
+
+      <div class="relative z-10 flex items-center gap-3">
+        <div class="w-11 h-11 rounded-xl bg-[#2563EB] flex items-center justify-center shadow-lg shadow-[#2563EB]/30">
+          <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </div>
+        <div>
+          <span class="text-2xl font-extrabold tracking-tight">VELTASK</span>
+          <p class="text-xs text-slate-300 tracking-wide">Academic &amp; Group Task Platform</p>
+        </div>
+      </div>
+
+      <div class="relative z-10 space-y-6 my-auto">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-medium text-sky-200">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          Built for University Students &amp; Project Teams
+        </div>
+        <h1 class="text-4xl xl:text-5xl font-extrabold leading-tight tracking-tight">
+          Plan Together.<br />
+          Work Smarter.<br />
+          <span class="text-sky-400">Finish on Time.</span>
+        </h1>
+        <p class="text-slate-300 text-base max-w-lg leading-relaxed">
+          Coordinate coursework deadlines, divide group projects into accountable sub-tasks, upload proof of completion, and track live member contributions in one unified academic workspace.
+        </p>
+
+        <div class="grid grid-cols-3 gap-4 pt-2 max-w-lg">
+          <div class="rounded-2xl bg-white/5 border border-white/10 p-4">
+            <div class="text-2xl font-bold text-white">3-1-0</div>
+            <div class="text-xs text-slate-300 mt-1">Deadline reminder cadence</div>
+          </div>
+          <div class="rounded-2xl bg-white/5 border border-white/10 p-4">
+            <div class="text-2xl font-bold text-sky-400">100%</div>
+            <div class="text-xs text-slate-300 mt-1">Contribution transparency</div>
+          </div>
+          <div class="rounded-2xl bg-white/5 border border-white/10 p-4">
+            <div class="text-2xl font-bold text-emerald-400">Cloud</div>
+            <div class="text-xs text-slate-300 mt-1">Postgres, Auth &amp; Storage</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="relative z-10 flex items-center justify-between text-xs text-slate-400 border-t border-white/10 pt-6">
+        <span>Veltask Academic Suite v1.0</span>
+        <span>Neon Postgres • Vercel • Blob Storage</span>
+      </div>
+    </div>
+
+    <!-- Right Auth Forms -->
+    <div class="lg:col-span-6 flex items-center justify-center p-6 sm:p-10 bg-[#F8FAFC]">
+      <div class="w-full max-w-md bg-white rounded-3xl shadow-xl shadow-slate-200/70 border border-slate-200/80 p-7 sm:p-8">
+        <!-- Mobile Brand Header -->
+        <div class="flex lg:hidden items-center gap-2.5 mb-6">
+          <div class="w-10 h-10 rounded-xl bg-[#2563EB] flex items-center justify-center text-white font-bold">V</div>
+          <div>
+            <div class="font-extrabold text-lg text-[#14213D] leading-none">VELTASK</div>
+            <div class="text-[11px] text-slate-500 mt-1">Plan Together. Work Smarter. Finish on Time.</div>
+          </div>
+        </div>
+
+        <!-- Auth Mode Tabs -->
+        <div class="grid grid-cols-2 p-1 rounded-xl bg-slate-100 mb-6" role="tablist">
+          <button type="button" id="tabLogin" role="tab" aria-selected="true" class="auth-tab py-2.5 text-sm font-semibold rounded-lg bg-white text-[#14213D] shadow-sm transition">
+            Log In
+          </button>
+          <button type="button" id="tabSignup" role="tab" aria-selected="false" class="auth-tab py-2.5 text-sm font-semibold rounded-lg text-slate-600 hover:text-[#14213D] transition">
+            Create Account
+          </button>
+        </div>
+
+        <!-- Auth Feedback Alert -->
+        <div id="authAlert" class="hidden mb-4 p-3.5 rounded-xl text-xs font-medium border"></div>
+
+        <!-- LOGIN FORM -->
+        <form id="loginForm" class="space-y-4" novalidate>
+          <div>
+            <label for="loginEmail" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">University / Personal Email</label>
+            <input id="loginEmail" type="email" required placeholder="student@university.edu" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-[#2563EB] focus:ring-4 focus:ring-[#2563EB]/10 outline-none text-sm transition" />
+          </div>
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label for="loginPassword" class="block text-xs font-semibold uppercase tracking-wider text-slate-600">Password</label>
+              <button type="button" id="openForgotModalBtn" class="text-xs font-semibold text-[#2563EB] hover:underline">Forgot password?</button>
+            </div>
+            <input id="loginPassword" type="password" required placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-[#2563EB] focus:ring-4 focus:ring-[#2563EB]/10 outline-none text-sm transition" />
+          </div>
+          <button type="submit" id="loginSubmitBtn" class="w-full py-3 px-4 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white font-semibold text-sm shadow-lg shadow-[#2563EB]/25 transition flex items-center justify-center gap-2 cursor-pointer">
+            <span>Sign In to Workspace</span>
+          </button>
+        </form>
+
+        <!-- SIGN UP FORM -->
+        <form id="signupForm" class="space-y-3.5 hidden" novalidate>
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div>
+              <label for="signupName" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Full Name *</label>
+              <input id="signupName" type="text" required placeholder="Amina Bello" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 focus:border-[#2563EB] focus:ring-4 focus:ring-[#2563EB]/10 outline-none text-sm" />
+            </div>
+            <div>
+              <label for="signupMatric" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Student / Matric ID</label>
+              <input id="signupMatric" type="text" placeholder="CSC/2022/041" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 focus:border-[#2563EB] focus:ring-4 focus:ring-[#2563EB]/10 outline-none text-sm" />
+            </div>
+          </div>
+
+          <div>
+            <label for="signupEmail" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Email Address *</label>
+            <input id="signupEmail" type="email" required placeholder="amina.bello@university.edu" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 focus:border-[#2563EB] focus:ring-4 focus:ring-[#2563EB]/10 outline-none text-sm" />
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div>
+              <label for="signupUniversity" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">University *</label>
+              <input id="signupUniversity" type="text" required placeholder="Bayero University Kano" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 focus:border-[#2563EB] focus:ring-4 focus:ring-[#2563EB]/10 outline-none text-sm" />
+            </div>
+            <div>
+              <label for="signupDepartment" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Department / Major</label>
+              <input id="signupDepartment" type="text" placeholder="Computer Science" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 focus:border-[#2563EB] focus:ring-4 focus:ring-[#2563EB]/10 outline-none text-sm" />
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div>
+              <label for="signupPassword" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Password *</label>
+              <input id="signupPassword" type="password" required minlength="8" placeholder="Min 8 characters" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 focus:border-[#2563EB] focus:ring-4 focus:ring-[#2563EB]/10 outline-none text-sm" />
+            </div>
+            <div>
+              <label for="signupConfirmPassword" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Confirm Password *</label>
+              <input id="signupConfirmPassword" type="password" required minlength="8" placeholder="Repeat password" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 focus:border-[#2563EB] focus:ring-4 focus:ring-[#2563EB]/10 outline-none text-sm" />
+            </div>
+          </div>
+
+          <div>
+            <label for="signupAvatar" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Profile Picture (Optional)</label>
+            <input id="signupAvatar" type="file" accept="image/*" class="block w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-3.5 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-[#2563EB]/10 file:text-[#2563EB] hover:file:bg-[#2563EB]/20 cursor-pointer" />
+          </div>
+
+          <button type="submit" id="signupSubmitBtn" class="w-full py-3 px-4 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white font-semibold text-sm shadow-lg shadow-[#2563EB]/25 transition cursor-pointer">
+            Create Veltask Account
+          </button>
+        </form>
+
+        <!-- Quick Demo / Guest Academic Access -->
+        <div class="mt-6 pt-5 border-t border-slate-100">
+          <button type="button" id="demoAccessBtn" class="w-full py-2.5 px-4 rounded-xl border border-slate-200 hover:border-[#2563EB] hover:bg-blue-50/40 text-xs font-semibold text-[#14213D] transition flex items-center justify-center gap-2 cursor-pointer">
+            <svg class="w-4 h-4 text-[#2563EB]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+            <span>Instant Evaluator / Guest Session</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN APPLICATION SHELL                                                -->
+  <!-- ===================================================================== -->
+  <div id="appShell" class="hidden min-h-screen flex flex-col">
+    <!-- Top Header -->
+    <header class="sticky top-0 z-40 h-16 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200/80 dark:border-slate-800 px-4 lg:px-6 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-[#2563EB] flex items-center justify-center text-white font-extrabold shadow-sm">
+          V
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-extrabold text-base tracking-tight text-[#14213D] dark:text-white">VELTASK</span>
+            <span class="hidden sm:inline-block text-[11px] font-medium px-2 py-0.5 rounded-full bg-blue-50 text-[#2563EB]">Plan Together. Work Smarter. Finish on Time.</span>
+          </div>
+          <p id="headerUniversitySub" class="text-[11px] text-slate-500 truncate max-w-[200px] sm:max-w-xs">Academic Workspace</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Sample Academic Data Seed Button -->
+        <button type="button" id="seedDataBtn" title="Populate realistic university assignments & group project data" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200/80 text-[#14213D] transition cursor-pointer">
+          <svg class="w-3.5 h-3.5 text-[#2563EB]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+          </svg>
+          <span>Load Sample Data</span>
+        </button>
+
+        <!-- Quick New Assignment Button -->
+        <button type="button" id="headerNewAssignmentBtn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#2563EB] hover:bg-blue-700 text-white shadow-sm transition cursor-pointer">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+          </svg>
+          <span class="hidden md:inline">New Assignment</span>
+          <span class="md:hidden">Add</span>
+        </button>
+
+        <!-- Notification Bell Button -->
+        <button type="button" data-nav="notifications" class="relative p-2 rounded-xl hover:bg-slate-100 text-slate-600 hover:text-[#14213D] transition cursor-pointer" aria-label="Notifications">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+          </svg>
+          <span id="headerUnreadBadge" class="hidden absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-600 text-white text-[10px] font-bold flex items-center justify-center">0</span>
+        </button>
+
+        <!-- Profile Trigger -->
+        <button type="button" data-nav="settings" class="flex items-center gap-2 pl-1 pr-2 py-1 rounded-xl hover:bg-slate-100 transition cursor-pointer">
+          <img id="headerAvatar" src="https://ui-avatars.com/api/?name=Student&background=2563EB&color=fff" alt="Profile" class="w-8 h-8 rounded-full object-cover border border-slate-200" />
+          <div class="hidden lg:block text-left">
+            <div id="headerUserName" class="text-xs font-semibold text-[#14213D] leading-tight">Student</div>
+            <div id="headerUserEmail" class="text-[10px] text-slate-500 leading-tight truncate max-w-[130px]">student@edu</div>
+          </div>
+        </button>
+      </div>
+    </header>
+
+    <!-- Email Verification Banner -->
+    <div id="verifyEmailBanner" class="hidden bg-amber-50 border-b border-amber-200 px-4 lg:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-amber-900">
+      <div class="flex items-center gap-2">
+        <svg class="w-4 h-4 text-amber-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+        </svg>
+        <span>Your email address is not yet verified. Verify your account to unlock full academic reminders and security features.</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <button type="button" id="resendVerificationBtn" class="font-semibold text-[#2563EB] hover:underline cursor-pointer">Send Verification Email</button>
+        <button type="button" id="refreshVerificationBtn" class="font-semibold text-amber-900 hover:underline cursor-pointer">I've Verified</button>
+      </div>
+    </div>
+
+    <!-- Workspace Body: Desktop Sidebar + Main Content -->
+    <div class="flex-1 flex">
+      <!-- Desktop Sidebar -->
+      <aside class="hidden md:flex md:w-64 lg:w-68 shrink-0 bg-[#14213D] text-slate-300 flex-col justify-between p-4 select-none">
+        <nav class="space-y-1" aria-label="Primary Navigation">
+          <div class="px-3 pb-2 text-[10px] font-bold uppercase tracking-widest text-slate-400">Main Menu</div>
+          <button type="button" data-nav="dashboard" class="nav-item active w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" /></svg>
+            <span>Dashboard</span>
+          </button>
+          <button type="button" data-nav="assignments" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition cursor-pointer">
+            <span class="flex items-center gap-3">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" /></svg>
+              <span>Assignments</span>
+            </span>
+            <span id="sidebarAssignmentCount" class="text-[11px] px-2 py-0.5 rounded-full bg-white/10 text-slate-200">0</span>
+          </button>
+          <button type="button" data-nav="groups" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition cursor-pointer">
+            <span class="flex items-center gap-3">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
+              <span>My Groups</span>
+            </span>
+            <span id="sidebarGroupCount" class="text-[11px] px-2 py-0.5 rounded-full bg-white/10 text-slate-200">0</span>
+          </button>
+          <button type="button" data-nav="tasks" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition cursor-pointer">
+            <span class="flex items-center gap-3">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+              <span>My Tasks</span>
+            </span>
+            <span id="sidebarMyTaskCount" class="text-[11px] px-2 py-0.5 rounded-full bg-white/10 text-slate-200">0</span>
+          </button>
+          <button type="button" data-nav="contribution" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" /></svg>
+            <span>Contribution</span>
+          </button>
+          <button type="button" data-nav="notifications" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition cursor-pointer">
+            <span class="flex items-center gap-3">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" /></svg>
+              <span>Notifications</span>
+            </span>
+            <span id="sidebarUnreadBadge" class="hidden text-[11px] font-bold px-2 py-0.5 rounded-full bg-rose-600 text-white">0</span>
+          </button>
+          <button type="button" data-nav="settings" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+            <span>Settings</span>
+          </button>
+        </nav>
+
+        <!-- Sidebar Bottom Card -->
+        <div class="space-y-3 pt-4 border-t border-white/10">
+          <div class="rounded-2xl bg-white/5 p-3.5 border border-white/10">
+            <div class="flex items-center justify-between text-xs font-semibold text-white mb-1">
+              <span>Semester On-Time Rate</span>
+              <span id="sidebarCompletionRate" class="text-sky-400">0%</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden">
+              <div id="sidebarCompletionBar" class="h-full bg-[#2563EB] rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+          </div>
+          <button type="button" id="sidebarLogoutBtn" class="w-full flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-rose-300 hover:bg-rose-500/15 transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" /></svg>
+            <span>Log Out</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Route Views -->
+      <main class="flex-1 p-4 sm:p-6 lg:p-8 pb-24 md:pb-8 max-w-7xl w-full mx-auto space-y-6">
+
+        <!-- =============================================================== -->
+        <!-- MODULE 2: PERSONAL DASHBOARD                                    -->
+        <!-- =============================================================== -->
+        <section id="view-dashboard" class="page-view space-y-6">
+          <!-- Welcome Banner -->
+          <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+            <div>
+              <div class="text-xs font-semibold uppercase tracking-wider text-[#2563EB] mb-1">Personal Academic Overview</div>
+              <h1 id="welcomeHeading" class="text-2xl sm:text-3xl font-extrabold text-[#14213D] tracking-tight">Welcome back, Student</h1>
+              <p id="welcomeSubtext" class="text-sm text-slate-500 mt-1">Stay ahead of coursework deadlines and group milestones.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button type="button" id="runReminderCheckBtn" class="px-3.5 py-2 rounded-xl border border-slate-200 hover:border-[#2563EB] text-xs font-semibold text-[#14213D] transition flex items-center gap-1.5 cursor-pointer">
+                <svg class="w-4 h-4 text-[#2563EB]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                <span>Scan Deadlines (3d/1d/0d)</span>
+              </button>
+              <button type="button" data-nav="groups" class="px-3.5 py-2 rounded-xl bg-[#14213D] hover:bg-slate-800 text-white text-xs font-semibold transition cursor-pointer">
+                Manage Groups
+              </button>
+            </div>
+          </div>
+
+          <!-- 4 KPI Cards -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Assignments</span>
+                <span class="w-8 h-8 rounded-lg bg-blue-50 text-[#2563EB] flex items-center justify-center font-bold text-sm">#</span>
+              </div>
+              <div id="kpiTotalAssignments" class="text-3xl font-extrabold text-[#14213D] mt-3">0</div>
+              <div class="text-xs text-slate-500 mt-1">All personal coursework</div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Pending</span>
+                <span class="w-8 h-8 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center font-bold text-sm">⏳</span>
+              </div>
+              <div id="kpiPendingAssignments" class="text-3xl font-extrabold text-amber-600 mt-3">0</div>
+              <div class="text-xs text-slate-500 mt-1">Not started or in progress</div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Completed</span>
+                <span class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold text-sm">✓</span>
+              </div>
+              <div id="kpiCompletedAssignments" class="text-3xl font-extrabold text-emerald-600 mt-3">0</div>
+              <div class="text-xs text-slate-500 mt-1">Marked as Done</div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Overdue</span>
+                <span class="w-8 h-8 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center font-bold text-sm">!</span>
+              </div>
+              <div id="kpiOverdueAssignments" class="text-3xl font-extrabold text-rose-600 mt-3">0</div>
+              <div class="text-xs text-slate-500 mt-1">Past deadline &amp; incomplete</div>
+            </div>
+          </div>
+
+          <!-- Progress Charts Row -->
+          <div class="grid lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-5 bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm">
+              <div class="flex items-center justify-between mb-4">
+                <div>
+                  <h2 class="text-base font-bold text-[#14213D]">Assignment Status Breakdown</h2>
+                  <p class="text-xs text-slate-500">Distribution across Not Started, In Progress &amp; Done</p>
+                </div>
+              </div>
+              <div class="h-60 relative flex items-center justify-center">
+                <canvas id="statusDoughnutChart"></canvas>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7 bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm">
+              <div class="flex items-center justify-between mb-4">
+                <div>
+                  <h2 class="text-base font-bold text-[#14213D]">Workload by Course</h2>
+                  <p class="text-xs text-slate-500">Number of assignments per course code</p>
+                </div>
+              </div>
+              <div class="h-60 relative">
+                <canvas id="courseBarChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Deadlines, My Assigned Tasks & My Groups -->
+          <div class="grid lg:grid-cols-3 gap-6">
+            <!-- Upcoming Deadlines -->
+            <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm flex flex-col">
+              <div class="flex items-center justify-between mb-4">
+                <h2 class="text-base font-bold text-[#14213D]">Upcoming Deadlines</h2>
+                <button type="button" data-nav="assignments" class="text-xs font-semibold text-[#2563EB] hover:underline cursor-pointer">View all</button>
+              </div>
+              <div id="dashboardUpcomingList" class="space-y-3 flex-1"></div>
+            </div>
+
+            <!-- My Assigned Group Tasks -->
+            <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm flex flex-col">
+              <div class="flex items-center justify-between mb-4">
+                <h2 class="text-base font-bold text-[#14213D]">My Assigned Tasks</h2>
+                <button type="button" data-nav="tasks" class="text-xs font-semibold text-[#2563EB] hover:underline cursor-pointer">Open board</button>
+              </div>
+              <div id="dashboardMyTasksList" class="space-y-3 flex-1"></div>
+            </div>
+
+            <!-- My Groups -->
+            <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm flex flex-col">
+              <div class="flex items-center justify-between mb-4">
+                <h2 class="text-base font-bold text-[#14213D]">My Academic Groups</h2>
+                <button type="button" data-nav="groups" class="text-xs font-semibold text-[#2563EB] hover:underline cursor-pointer">All groups</button>
+              </div>
+              <div id="dashboardGroupsList" class="space-y-3 flex-1"></div>
+            </div>
+          </div>
+
+          <!-- MODULE 8: RECENT ACTIVITIES FEED -->
+          <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div>
+                <h2 class="text-base font-bold text-[#14213D]">Recent Activity Feed</h2>
+                <p class="text-xs text-slate-500">Live log of assignments, group members, task assignments, evidence uploads &amp; deadline changes</p>
+              </div>
+              <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">Live sync every 20s</span>
+            </div>
+            <div id="dashboardActivityFeed" class="divide-y divide-slate-100"></div>
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- MODULE 3: ASSIGNMENT MANAGEMENT                                 -->
+        <!-- =============================================================== -->
+        <section id="view-assignments" class="page-view hidden space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm">
+            <div>
+              <h1 class="text-2xl font-extrabold text-[#14213D]">Assignments</h1>
+              <p class="text-sm text-slate-500">Create, search, filter, and track individual course assignments.</p>
+            </div>
+            <button type="button" id="openCreateAssignmentModalBtn" class="px-4 py-2.5 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white text-sm font-semibold shadow-sm transition inline-flex items-center gap-2 cursor-pointer self-start sm:self-auto">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" /></svg>
+              <span>Create Assignment</span>
+            </button>
+          </div>
+
+          <!-- Search & Filter Controls -->
+          <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="lg:col-span-2 relative">
+              <input id="assignmentSearchInput" type="search" placeholder="Search by title, course name, code, or notes..." class="w-full pl-9 pr-3.5 py-2 rounded-xl border border-slate-200 focus:border-[#2563EB] outline-none text-sm" />
+              <svg class="w-4 h-4 text-slate-400 absolute left-3 top-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
+            </div>
+            <select id="assignmentStatusFilter" class="px-3.5 py-2 rounded-xl border border-slate-200 focus:border-[#2563EB] outline-none text-sm bg-white">
+              <option value="ALL">All Statuses</option>
+              <option value="Not Started">Not Started</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Done">Done</option>
+            </select>
+            <select id="assignmentPriorityFilter" class="px-3.5 py-2 rounded-xl border border-slate-200 focus:border-[#2563EB] outline-none text-sm bg-white">
+              <option value="ALL">All Priorities</option>
+              <option value="Urgent">Urgent</option>
+              <option value="High">High</option>
+              <option value="Medium">Medium</option>
+              <option value="Low">Low</option>
+            </select>
+          </div>
+
+          <!-- Assignments Grid -->
+          <div id="assignmentsListContainer" class="grid md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- MODULE 4 & 5: GROUP MANAGEMENT & GROUP TASK MANAGEMENT          -->
+        <!-- =============================================================== -->
+        <section id="view-groups" class="page-view hidden space-y-6">
+          <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm">
+            <div>
+              <h1 class="text-2xl font-extrabold text-[#14213D]">Study &amp; Project Groups</h1>
+              <p class="text-sm text-slate-500">Create project teams, invite peers with 6-character codes, and divide group assignments into sub-tasks.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button type="button" id="openJoinGroupModalBtn" class="px-4 py-2.5 rounded-xl border border-slate-200 hover:border-[#2563EB] text-sm font-semibold text-[#14213D] transition cursor-pointer">
+                Join via Invite Code
+              </button>
+              <button type="button" id="openCreateGroupModalBtn" class="px-4 py-2.5 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white text-sm font-semibold shadow-sm transition cursor-pointer">
+                + Create Group
+              </button>
+            </div>
+          </div>
+
+          <div class="grid lg:grid-cols-12 gap-6">
+            <!-- Left Column: User's Groups -->
+            <div class="lg:col-span-4 space-y-3" id="groupsListContainer"></div>
+
+            <!-- Right Column: Active Group Workspace -->
+            <div class="lg:col-span-8" id="activeGroupWorkspace">
+              <div class="bg-white rounded-2xl p-10 border border-slate-200/80 shadow-sm text-center">
+                <p class="text-sm font-semibold text-[#14213D]">Select or create a group to manage members, group assignments &amp; sub-tasks</p>
+                <p class="text-xs text-slate-500 mt-1">All group data syncs in real time across members.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- MY ASSIGNED GROUP TASKS VIEW                                    -->
+        <!-- =============================================================== -->
+        <section id="view-tasks" class="page-view hidden space-y-6">
+          <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div>
+              <h1 class="text-2xl font-extrabold text-[#14213D]">My Assigned Tasks</h1>
+              <p class="text-sm text-slate-500">All sub-tasks assigned to you across your academic project groups, with evidence upload &amp; completion history.</p>
+            </div>
+            <select id="myTasksStatusFilter" class="px-3.5 py-2 rounded-xl border border-slate-200 text-sm bg-white self-start sm:self-auto">
+              <option value="ALL">All My Tasks</option>
+              <option value="Not Started">Not Started</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Done">Done</option>
+            </select>
+          </div>
+          <div id="myAssignedTasksContainer" class="grid md:grid-cols-2 gap-4"></div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- MODULE 6: CONTRIBUTION ANALYTICS DASHBOARD                    -->
+        <!-- =============================================================== -->
+        <section id="view-contribution" class="page-view hidden space-y-6">
+          <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+            <div>
+              <h1 class="text-2xl font-extrabold text-[#14213D]">Contribution Analytics</h1>
+              <p class="text-sm text-slate-500">Formula: <span class="font-semibold text-[#2563EB]">(Completed Assigned Tasks ÷ Total Assigned Tasks) × 100</span></p>
+            </div>
+            <div class="flex items-center gap-2">
+              <label for="contributionGroupSelect" class="text-xs font-semibold uppercase tracking-wider text-slate-500">Group:</label>
+              <select id="contributionGroupSelect" class="px-3.5 py-2 rounded-xl border border-slate-200 text-sm font-semibold text-[#14213D] bg-white"></select>
+            </div>
+          </div>
+
+          <!-- Group Completion Summary -->
+          <div class="grid sm:grid-cols-3 gap-4">
+            <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
+              <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Group Completion Rate</div>
+              <div id="contribGroupCompletionPct" class="text-3xl font-extrabold text-[#2563EB] mt-2">0%</div>
+              <div class="w-full h-2.5 rounded-full bg-slate-100 mt-3 overflow-hidden">
+                <div id="contribGroupCompletionBar" class="h-full bg-[#2563EB] rounded-full transition-all duration-500" style="width: 0%"></div>
+              </div>
+            </div>
+            <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
+              <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Group Sub-Tasks</div>
+              <div id="contribTotalTasks" class="text-3xl font-extrabold text-[#14213D] mt-2">0</div>
+              <div id="contribCompletedSubtext" class="text-xs text-slate-500 mt-2">0 completed</div>
+            </div>
+            <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
+              <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Active Group Members</div>
+              <div id="contribMemberCount" class="text-3xl font-extrabold text-[#14213D] mt-2">0</div>
+              <div class="text-xs text-slate-500 mt-2">Tracked in real time</div>
+            </div>
+          </div>
+
+          <!-- Member Comparison Chart -->
+          <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm">
+            <h2 class="text-base font-bold text-[#14213D] mb-1">Member Contribution Comparison</h2>
+            <p class="text-xs text-slate-500 mb-4">Completed vs. Total Assigned Tasks &amp; Contribution % per member</p>
+            <div class="h-72 relative">
+              <canvas id="contributionComparisonChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Member Breakdown Cards & Table -->
+          <div id="contributionMembersCards" class="grid md:grid-cols-2 gap-4"></div>
+
+          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-slate-200 bg-slate-50/70 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                  <th class="py-3.5 px-4">Member</th>
+                  <th class="py-3.5 px-4">Total Assigned</th>
+                  <th class="py-3.5 px-4">Completed</th>
+                  <th class="py-3.5 px-4">Pending</th>
+                  <th class="py-3.5 px-4">Overdue</th>
+                  <th class="py-3.5 px-4">Contribution %</th>
+                </tr>
+              </thead>
+              <tbody id="contributionTableBody" class="divide-y divide-slate-100 text-sm"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- MODULE 7 & 9: NOTIFICATION CENTER & DEADLINE REMINDERS         -->
+        <!-- =============================================================== -->
+        <section id="view-notifications" class="page-view hidden space-y-6">
+          <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+            <div>
+              <h1 class="text-2xl font-extrabold text-[#14213D]">Notifications &amp; Deadline Reminders</h1>
+              <p class="text-sm text-slate-500">Automated alerts for <strong>3 days before</strong>, <strong>1 day before</strong>, and <strong>deadline day</strong>, plus group activity alerts.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" id="enablePushBtn" class="px-3.5 py-2 rounded-xl border border-slate-200 hover:border-[#2563EB] text-xs font-semibold text-[#14213D] transition cursor-pointer">
+                Enable Browser Alerts
+              </button>
+              <button type="button" id="markAllReadBtn" class="px-3.5 py-2 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white text-xs font-semibold transition cursor-pointer">
+                Mark All Read
+              </button>
+            </div>
+          </div>
+
+          <!-- Category Filter Tabs -->
+          <div class="flex flex-wrap items-center gap-2" id="notifCategoryFilters">
+            <button type="button" data-notif-cat="ALL" class="notif-cat-btn active px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-[#2563EB] text-white cursor-pointer">All</button>
+            <button type="button" data-notif-cat="deadline" class="notif-cat-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 cursor-pointer">Deadline Reminders</button>
+            <button type="button" data-notif-cat="task" class="notif-cat-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 cursor-pointer">Tasks &amp; Evidence</button>
+            <button type="button" data-notif-cat="group" class="notif-cat-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 cursor-pointer">Groups</button>
+          </div>
+
+          <div id="notificationsListContainer" class="space-y-3"></div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- MODULE 10: SETTINGS                                             -->
+        <!-- =============================================================== -->
+        <section id="view-settings" class="page-view hidden space-y-6">
+          <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h1 class="text-2xl font-extrabold text-[#14213D]">Account &amp; Workspace Settings</h1>
+              <p class="text-sm text-slate-500">Manage your university profile, profile photo, password, reminder preferences, and appearance.</p>
+            </div>
+            <button type="button" id="settingsLogoutBtn" class="px-4 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold transition cursor-pointer">
+              Sign Out
+            </button>
+          </div>
+
+          <div class="grid lg:grid-cols-2 gap-6">
+            <!-- Profile & University Form -->
+            <form id="profileSettingsForm" class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm space-y-4">
+              <h2 class="text-base font-bold text-[#14213D]">University Profile</h2>
+
+              <div class="flex items-center gap-4">
+                <img id="settingsAvatarPreview" src="https://ui-avatars.com/api/?name=Student&background=2563EB&color=fff" alt="Avatar" class="w-16 h-16 rounded-2xl object-cover border border-slate-200" />
+                <div>
+                  <label for="settingsAvatarInput" class="block text-xs font-semibold text-[#2563EB] hover:underline cursor-pointer">
+                    Upload New Profile Picture
+                  </label>
+                  <input id="settingsAvatarInput" type="file" accept="image/*" class="hidden" />
+                  <p class="text-[11px] text-slate-500 mt-1">Stored securely in Vercel Blob (PNG/JPG up to 3MB)</p>
+                </div>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-3">
+                <div>
+                  <label for="settingsName" class="block text-xs font-semibold text-slate-600 mb-1">Full Name</label>
+                  <input id="settingsName" type="text" required class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
+                </div>
+                <div>
+                  <label for="settingsMatric" class="block text-xs font-semibold text-slate-600 mb-1">Student / Matric ID</label>
+                  <input id="settingsMatric" type="text" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
+                </div>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-3">
+                <div>
+                  <label for="settingsUniversity" class="block text-xs font-semibold text-slate-600 mb-1">University</label>
+                  <input id="settingsUniversity" type="text" required class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
+                </div>
+                <div>
+                  <label for="settingsDepartment" class="block text-xs font-semibold text-slate-600 mb-1">Department</label>
+                  <input id="settingsDepartment" type="text" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
+                </div>
+              </div>
+
+              <button type="submit" class="px-4 py-2.5 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white text-xs font-semibold transition cursor-pointer">
+                Save Profile Changes
+              </button>
+            </form>
+
+            <!-- Theme, Notification Preferences & Password -->
+            <div class="space-y-6">
+              <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm space-y-4">
+                <h2 class="text-base font-bold text-[#14213D]">Theme &amp; Reminder Preferences</h2>
+
+                <div class="flex items-center justify-between py-2 border-b border-slate-100">
+                  <div>
+                    <div class="text-sm font-semibold text-[#14213D]">Interface Theme</div>
+                    <div class="text-xs text-slate-500">Switch between crisp academic light mode and dark slate</div>
+                  </div>
+                  <select id="themeSelect" class="px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-semibold bg-white">
+                    <option value="light">Light (Blue &amp; White)</option>
+                    <option value="dark">Dark Mode</option>
+                  </select>
+                </div>
+
+                <label class="flex items-center justify-between py-1.5 cursor-pointer">
+                  <span class="text-sm text-slate-700">Remind <strong>3 days</strong> before deadline</span>
+                  <input id="prefRemind3Days" type="checkbox" checked class="w-4 h-4 accent-[#2563EB]" />
+                </label>
+                <label class="flex items-center justify-between py-1.5 cursor-pointer">
+                  <span class="text-sm text-slate-700">Remind <strong>1 day</strong> before deadline</span>
+                  <input id="prefRemind1Day" type="checkbox" checked class="w-4 h-4 accent-[#2563EB]" />
+                </label>
+                <label class="flex items-center justify-between py-1.5 cursor-pointer">
+                  <span class="text-sm text-slate-700">Remind <strong>on deadline day</strong></span>
+                  <input id="prefRemindToday" type="checkbox" checked class="w-4 h-4 accent-[#2563EB]" />
+                </label>
+                <button type="button" id="savePreferencesBtn" class="px-4 py-2 rounded-xl bg-[#14213D] hover:bg-slate-800 text-white text-xs font-semibold transition cursor-pointer">
+                  Save Preferences
+                </button>
+              </div>
+
+              <form id="changePasswordForm" class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm space-y-3">
+                <h2 class="text-base font-bold text-[#14213D]">Change Password</h2>
+                <input id="currentPasswordInput" type="password" required placeholder="Current password" autocomplete="current-password" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
+                <input id="newPasswordInput" type="password" minlength="8" required placeholder="New password (min 8 characters)" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
+                <input id="confirmNewPasswordInput" type="password" minlength="8" required placeholder="Confirm new password" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
+                <button type="submit" class="px-4 py-2 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white text-xs font-semibold transition cursor-pointer">
+                  Update Password
+                </button>
+              </form>
+            </div>
+          </div>
+
+          </section>
+      </main>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-slate-200 px-1 py-1.5 flex items-center justify-around" aria-label="Mobile Navigation">
+      <button type="button" data-nav="dashboard" class="mobile-nav-item active flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg text-[10px] font-semibold">
+        <span>Home</span>
+      </button>
+      <button type="button" data-nav="assignments" class="mobile-nav-item flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg text-[10px] font-semibold text-slate-500">
+        <span>Assign</span>
+      </button>
+      <button type="button" data-nav="groups" class="mobile-nav-item flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg text-[10px] font-semibold text-slate-500">
+        <span>Groups</span>
+      </button>
+      <button type="button" data-nav="tasks" class="mobile-nav-item flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg text-[10px] font-semibold text-slate-500">
+        <span>Tasks</span>
+      </button>
+      <button type="button" data-nav="contribution" class="mobile-nav-item flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg text-[10px] font-semibold text-slate-500">
+        <span>Stats</span>
+      </button>
+      <button type="button" data-nav="settings" class="mobile-nav-item flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg text-[10px] font-semibold text-slate-500">
+        <span>More</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODALS                                                                -->
+  <!-- ===================================================================== -->
+
+  <!-- Forgot / Reset Password Modal -->
+  <div id="forgotPasswordModal" class="fixed inset-0 z-50 hidden bg-[#14213D]/50 backdrop-blur-xs items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-bold text-[#14213D]">Reset Password</h3>
+        <button type="button" data-close-modal="forgotPasswordModal" class="text-slate-400 hover:text-slate-700 text-xl leading-none cursor-pointer">&times;</button>
+      </div>
+      <p class="text-xs text-slate-500">Enter the email address associated with your Veltask account and we'll send a password reset link.</p>
+      <form id="forgotPasswordForm" class="space-y-3">
+        <input id="resetEmailInput" type="email" required placeholder="student@university.edu" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close-modal="forgotPasswordModal" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold cursor-pointer">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-[#2563EB] text-white text-xs font-semibold cursor-pointer">Send Reset Link</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Set New Password Modal (opened from the emailed reset link) -->
+  <div id="resetPasswordModal" class="fixed inset-0 z-50 hidden bg-[#14213D]/50 backdrop-blur-xs items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-bold text-[#14213D]">Choose a New Password</h3>
+        <button type="button" data-close-modal="resetPasswordModal" class="text-slate-400 hover:text-slate-700 text-xl leading-none cursor-pointer">&times;</button>
+      </div>
+      <form id="resetPasswordForm" class="space-y-3">
+        <input id="resetNewPasswordInput" type="password" required minlength="8" placeholder="New password (min 8 characters)" autocomplete="new-password" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
+        <input id="resetConfirmPasswordInput" type="password" required minlength="8" placeholder="Confirm new password" autocomplete="new-password" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close-modal="resetPasswordModal" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold cursor-pointer">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-[#2563EB] text-white text-xs font-semibold cursor-pointer">Update Password</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Create / Edit Assignment Modal -->
+  <div id="assignmentModal" class="fixed inset-0 z-50 hidden bg-[#14213D]/50 backdrop-blur-xs items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 space-y-4 my-auto">
+      <div class="flex items-center justify-between">
+        <h3 id="assignmentModalTitle" class="text-lg font-bold text-[#14213D]">Create Assignment</h3>
+        <button type="button" data-close-modal="assignmentModal" class="text-slate-400 hover:text-slate-700 text-xl leading-none cursor-pointer">&times;</button>
+      </div>
+      <form id="assignmentForm" class="space-y-3.5" novalidate>
+        <input type="hidden" id="assignmentEditId" />
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div>
+            <label for="assignCourseCode" class="block text-xs font-semibold text-slate-600 mb-1">Course Code *</label>
+            <input id="assignCourseCode" type="text" required placeholder="CSC 401" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm uppercase" />
+          </div>
+          <div>
+            <label for="assignCourseName" class="block text-xs font-semibold text-slate-600 mb-1">Course Name *</label>
+            <input id="assignCourseName" type="text" required placeholder="Software Engineering" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
+          </div>
+        </div>
+        <div>
+          <label for="assignTitle" class="block text-xs font-semibold text-slate-600 mb-1">Assignment Title *</label>
+          <input id="assignTitle" type="text" required placeholder="UML Architecture & SRS Document" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
+        </div>
+        <div>
+          <label for="assignDescription" class="block text-xs font-semibold text-slate-600 mb-1">Description &amp; Requirements</label>
+          <textarea id="assignDescription" rows="3" placeholder="Deliverables, rubric notes, or reference links..." class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm"></textarea>
+        </div>
+        <div class="grid sm:grid-cols-3 gap-3">
+          <div>
+            <label for="assignDeadline" class="block text-xs font-semibold text-slate-600 mb-1">Deadline *</label>
+            <input id="assignDeadline" type="datetime-local" required class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs" />
+          </div>
+          <div>
+            <label for="assignPriority" class="block text-xs font-semibold text-slate-600 mb-1">Priority</label>
+            <select id="assignPriority" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white">
+              <option value="Low">Low</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="High">High</option>
+              <option value="Urgent">Urgent</option>
+            </select>
+          </div>
+          <div>
+            <label for="assignStatus" class="block text-xs font-semibold text-slate-600 mb-1">Status</label>
+            <select id="assignStatus" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white">
+              <option value="Not Started">Not Started</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Done">Done</option>
+            </select>
+          </div>
+        </div>
+        <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
+          <button type="button" data-close-modal="assignmentModal" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold cursor-pointer">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white text-xs font-semibold cursor-pointer">Save Assignment</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Create Group Modal -->
+  <div id="createGroupModal" class="fixed inset-0 z-50 hidden bg-[#14213D]/50 backdrop-blur-xs items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-bold text-[#14213D]">Create Academic Group</h3>
+        <button type="button" data-close-modal="createGroupModal" class="text-slate-400 hover:text-slate-700 text-xl leading-none cursor-pointer">&times;</button>
+      </div>
+      <form id="createGroupForm" class="space-y-3.5">
+        <div>
+          <label for="groupNameInput" class="block text-xs font-semibold text-slate-600 mb-1">Group Name *</label>
+          <input id="groupNameInput" type="text" required placeholder="Capstone Team Alpha" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
+        </div>
+        <div>
+          <label for="groupCourseInput" class="block text-xs font-semibold text-slate-600 mb-1">Course / Project Tag</label>
+          <input id="groupCourseInput" type="text" placeholder="SEN 499 — Final Year Project" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
+        </div>
+        <div>
+          <label for="groupDescInput" class="block text-xs font-semibold text-slate-600 mb-1">Group Description *</label>
+          <textarea id="groupDescInput" rows="3" required placeholder="Project objectives, meeting schedule, or deliverables..." class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close-modal="createGroupModal" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold cursor-pointer">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-[#2563EB] text-white text-xs font-semibold cursor-pointer">Create &amp; Generate Code</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Join Group via Invitation Code Modal -->
+  <div id="joinGroupModal" class="fixed inset-0 z-50 hidden bg-[#14213D]/50 backdrop-blur-xs items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-bold text-[#14213D]">Join Group with Invite Code</h3>
+        <button type="button" data-close-modal="joinGroupModal" class="text-slate-400 hover:text-slate-700 text-xl leading-none cursor-pointer">&times;</button>
+      </div>
+      <form id="joinGroupForm" class="space-y-3.5">
+        <div>
+          <label for="joinInviteCodeInput" class="block text-xs font-semibold text-slate-600 mb-1">6-Character Invitation Code *</label>
+          <input id="joinInviteCodeInput" type="text" required maxlength="8" placeholder="E.g. VL8K2P" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-mono uppercase tracking-widest" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close-modal="joinGroupModal" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold cursor-pointer">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-[#2563EB] text-white text-xs font-semibold cursor-pointer">Join Group</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Create Group Assignment Modal -->
+  <div id="createGroupAssignmentModal" class="fixed inset-0 z-50 hidden bg-[#14213D]/50 backdrop-blur-xs items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-bold text-[#14213D]">New Group Assignment</h3>
+        <button type="button" data-close-modal="createGroupAssignmentModal" class="text-slate-400 hover:text-slate-700 text-xl leading-none cursor-pointer">&times;</button>
+      </div>
+      <form id="createGroupAssignmentForm" class="space-y-3.5">
+        <div>
+          <label for="groupAssignTitle" class="block text-xs font-semibold text-slate-600 mb-1">Group Assignment Title *</label>
+          <input id="groupAssignTitle" type="text" required placeholder="System Design & Prototype Demo" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
+        </div>
+        <div>
+          <label for="groupAssignDesc" class="block text-xs font-semibold text-slate-600 mb-1">Overview</label>
+          <textarea id="groupAssignDesc" rows="2" placeholder="What does the team need to accomplish together?" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm"></textarea>
+        </div>
+        <div>
+          <label for="groupAssignDeadline" class="block text-xs font-semibold text-slate-600 mb-1">Master Deadline *</label>
+          <input id="groupAssignDeadline" type="datetime-local" required class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close-modal="createGroupAssignmentModal" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold cursor-pointer">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-[#2563EB] text-white text-xs font-semibold cursor-pointer">Create Group Assignment</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Create Sub-Task Modal -->
+  <div id="createSubTaskModal" class="fixed inset-0 z-50 hidden bg-[#14213D]/50 backdrop-blur-xs items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-bold text-[#14213D]">Divide &amp; Assign Sub-Task</h3>
+        <button type="button" data-close-modal="createSubTaskModal" class="text-slate-400 hover:text-slate-700 text-xl leading-none cursor-pointer">&times;</button>
+      </div>
+      <form id="createSubTaskForm" class="space-y-3.5">
+        <div>
+          <label for="subTaskGroupAssignmentSelect" class="block text-xs font-semibold text-slate-600 mb-1">Parent Group Assignment *</label>
+          <select id="subTaskGroupAssignmentSelect" required class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm bg-white"></select>
+        </div>
+        <div>
+          <label for="subTaskTitleInput" class="block text-xs font-semibold text-slate-600 mb-1">Task Title *</label>
+          <input id="subTaskTitleInput" type="text" required placeholder="Draft ER Diagram & Database Schema" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
+        </div>
+        <div>
+          <label for="subTaskAssigneeSelect" class="block text-xs font-semibold text-slate-600 mb-1">Assign To Member *</label>
+          <select id="subTaskAssigneeSelect" required class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm bg-white"></select>
+        </div>
+        <div>
+          <label for="subTaskDeadlineInput" class="block text-xs font-semibold text-slate-600 mb-1">Individual Task Deadline *</label>
+          <input id="subTaskDeadlineInput" type="datetime-local" required class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close-modal="createSubTaskModal" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold cursor-pointer">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-[#2563EB] text-white text-xs font-semibold cursor-pointer">Assign Task</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Upload Evidence & Completion History Modal -->
+  <div id="evidenceModal" class="fixed inset-0 z-50 hidden bg-[#14213D]/50 backdrop-blur-xs items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 space-y-4 my-auto">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 id="evidenceModalTitle" class="text-lg font-bold text-[#14213D]">Task Evidence &amp; History</h3>
+          <p id="evidenceModalSubtitle" class="text-xs text-slate-500"></p>
+        </div>
+        <button type="button" data-close-modal="evidenceModal" class="text-slate-400 hover:text-slate-700 text-xl leading-none cursor-pointer">&times;</button>
+      </div>
+
+      <form id="evidenceUploadForm" class="space-y-3 border-b border-slate-100 pb-4">
+        <input type="hidden" id="evidenceTaskId" />
+        <div>
+          <label for="evidenceFileInput" class="block text-xs font-semibold text-slate-600 mb-1">Upload Evidence File (PDF, Image, Doc, Zip)</label>
+          <input id="evidenceFileInput" type="file" class="block w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:font-semibold file:bg-blue-50 file:text-[#2563EB] cursor-pointer" />
+        </div>
+        <div>
+          <label for="evidenceLinkInput" class="block text-xs font-semibold text-slate-600 mb-1">Or Reference / GitHub / Drive Link</label>
+          <input id="evidenceLinkInput" type="url" placeholder="https://github.com/..." class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
+        </div>
+        <div>
+          <label for="evidenceNoteInput" class="block text-xs font-semibold text-slate-600 mb-1">Completion Note *</label>
+          <input id="evidenceNoteInput" type="text" required placeholder="Summary of completed work..." class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white text-xs font-semibold transition cursor-pointer">
+          Submit Evidence
+        </button>
+      </form>
+
+      <div>
+        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Uploaded Evidence</h4>
+        <div id="evidenceItemsList" class="space-y-2 max-h-40 overflow-y-auto"></div>
+      </div>
+
+      <div>
+        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Task Completion History</h4>
+        <div id="taskHistoryList" class="space-y-2 max-h-40 overflow-y-auto text-xs"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Application Logic -->
+  <script src="js/app.js" defer></script>
+</body>
+</html>

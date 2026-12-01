@@ -1,0 +1,18 @@
+{
+  "name": "veltask",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Veltask - Plan Together. Work Smarter. Finish on Time. (Neon Postgres + Vercel)",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "migrate": "node scripts/migrate.js",
+    "dev": "vercel dev"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.0.0",
+    "@vercel/blob": "^1.0.0",
+    "bcryptjs": "^3.0.2",
+    "jose": "^6.0.0"
+  }
+}

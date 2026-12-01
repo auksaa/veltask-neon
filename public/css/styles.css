@@ -1,0 +1,90 @@
+/* Veltask Custom Stylesheet — Blue & White SaaS Theme */
+:root {
+  --veltask-primary: #2563EB;
+  --veltask-navy: #14213D;
+  --veltask-bg: #F8FAFC;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Active Navigation States */
+.nav-item {
+  color: #CBD5E1;
+}
+
+.nav-item:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #FFFFFF;
+}
+
+.nav-item.active {
+  background-color: #2563EB;
+  color: #FFFFFF;
+  box-shadow: 0 6px 16px -4px rgba(37, 99, 235, 0.45);
+}
+
+.mobile-nav-item.active {
+  color: #2563EB;
+  background-color: rgba(37, 99, 235, 0.08);
+}
+
+/* Dark Mode Overrides */
+body.dark-mode {
+  background-color: #0B1120;
+  color: #F1F5F9;
+}
+
+body.dark-mode .bg-white {
+  background-color: #111827 !important;
+  border-color: #1E293B !important;
+  color: #F1F5F9;
+}
+
+body.dark-mode .text-\[\#14213D\] {
+  color: #F8FAFC !important;
+}
+
+body.dark-mode .text-slate-600,
+body.dark-mode .text-slate-500 {
+  color: #94A3B8 !important;
+}
+
+body.dark-mode .border-slate-200,
+body.dark-mode .border-slate-200\/80,
+body.dark-mode .border-slate-100 {
+  border-color: #1E293B !important;
+}
+
+body.dark-mode input,
+body.dark-mode select,
+body.dark-mode textarea {
+  background-color: #0F172A !important;
+  border-color: #334155 !important;
+  color: #F8FAFC !important;
+}
+
+body.dark-mode .bg-slate-100,
+body.dark-mode .bg-slate-50\/70 {
+  background-color: #1E293B !important;
+}
+
+/* Subtle custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.55);
+}

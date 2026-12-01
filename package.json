@@ -1,6 +1,6 @@
 {
   "name": "veltask",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "private": true,
   "type": "module",
   "description": "Veltask - Plan Together. Work Smarter. Finish on Time. (Neon Postgres + Vercel)",

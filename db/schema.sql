@@ -19,6 +19,9 @@ CREATE TABLE IF NOT EXISTS users (
 );
 CREATE UNIQUE INDEX IF NOT EXISTS users_email_lower_idx ON users (lower(email));
 
+-- Admin support (safe on existing databases)
+ALTER TABLE users ADD COLUMN IF NOT EXISTS role TEXT NOT NULL DEFAULT 'user';
+
 -- Email verification and password reset tokens (only the SHA-256 hash is stored)
 CREATE TABLE IF NOT EXISTS auth_tokens (
   token_hash  TEXT PRIMARY KEY,

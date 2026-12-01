@@ -19,7 +19,7 @@ Also fixed: `index.html` never loaded Tailwind (all the utility classes were uns
 ## Project structure
 ```
 public/            index.html, css/styles.css, js/app.js   (static site)
-api/[...path].js   one serverless function for every /api/* route
+api/index.js       one serverless function for every /api/* route (vercel.json rewrites /api/:path* to it)
 api/cron/reminders.js   daily reminder job
 lib/               db, auth, routes, reminders, email helpers
 db/schema.sql      Postgres schema (idempotent)
@@ -47,7 +47,8 @@ git push -u origin main
    npm install
    DATABASE_URL="postgresql://…neon.tech/neondb?sslmode=require" npm run migrate
    ```
-   (Or paste `db/schema.sql` into Neon's SQL Editor.)
+   This also creates the admin account (see below). Set `ADMIN_EMAIL` / `ADMIN_PASSWORD` first to choose your own; otherwise a random password is printed once.
+   (Pasting `db/schema.sql` into Neon's SQL Editor creates the tables only, not the admin.)
 
 ### 3. Vercel
 1. https://vercel.com/new → import the GitHub repo. Framework preset: **Other**. No build command needed.
@@ -73,3 +74,6 @@ npx vercel dev
 - **Cron**: Vercel Hobby allows one run per day (set to 06:00 UTC ≈ 07:00 Lagos). "Scan Deadlines" in the dashboard runs the same check on demand. Reminder day-boundaries use `REMINDER_TZ` (default `Africa/Lagos`).
 - **Group tasks** can be updated by any group member (same as the old rules).
 - Login has no rate limiting yet; before a public launch, add Vercel's Firewall rate limit on `/api/auth/*`.
+
+## Admin account
+`npm run migrate` creates (or promotes) an admin user: email from `ADMIN_EMAIL` (default `admin@veltask.app`), password from `ADMIN_PASSWORD` or a random one printed once. Sign in normally; `profile.role` is `admin` and `GET /api/admin/stats` returns site totals for admins only. Change the password after first login.
